@@ -1,0 +1,17 @@
+# Cloudflare Workers 静态资源响应头。
+# 注意：这里只对「原样返回的静态文件」生效，Nitro 预渲染出的 HTML 不受影响。
+
+# 指纹资源与自包含字体长缓存
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 图片一周
+/images/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
